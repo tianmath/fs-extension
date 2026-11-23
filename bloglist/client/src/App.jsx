@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useMatch } from 'react-router-dom';
 import { Container } from '@mui/material';
 
+import ErrorBoundary from './components/ErrorBoundary';
 import loginService from './services/login';
 import blogService from './services/blogs';
 import LoginForm from './components/LoginForm';
@@ -125,30 +126,32 @@ const App = () => {
     <Container>
       <Menu user={user} handleLogout={handleLogout} />
 
-      <Notification notification={notification} />
+      <ErrorBoundary>
+        <Notification notification={notification} />
 
-      <Routes>
-        <Route path='/' element={<Bloglist blogs={blogs} />} />
-        <Route
-          path='/blogs/:id'
-          element={
-            <Blog
-              blog={blog}
-              user={user}
-              onLike={likeBlog}
-              onRemove={removeBlog}
-            />
-          }
-        />
-        <Route
-          path='/create'
-          element={user && <BlogForm addBlog={addBlog} />}
-        />
-        <Route
-          path='/login'
-          element={<LoginForm handleLogin={handleLogin} />}
-        />
-      </Routes>
+        <Routes>
+          <Route path='/' element={<Bloglist blogs={blogs} />} />
+          <Route
+            path='/blogs/:id'
+            element={
+              <Blog
+                blog={blog}
+                user={user}
+                onLike={likeBlog}
+                onRemove={removeBlog}
+              />
+            }
+          />
+          <Route
+            path='/create'
+            element={user && <BlogForm addBlog={addBlog} />}
+          />
+          <Route
+            path='/login'
+            element={<LoginForm handleLogin={handleLogin} />}
+          />
+        </Routes>
+      </ErrorBoundary>
     </Container>
   );
 };
