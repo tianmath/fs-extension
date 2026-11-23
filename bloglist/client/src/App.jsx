@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useMatch } from 'react-router-dom';
 import { Container } from '@mui/material';
 
+import PageNotFound from './components/PageNotFound';
 import ErrorBoundary from './components/ErrorBoundary';
 import loginService from './services/login';
 import blogService from './services/blogs';
@@ -134,12 +135,18 @@ const App = () => {
           <Route
             path='/blogs/:id'
             element={
-              <Blog
-                blog={blog}
-                user={user}
-                onLike={likeBlog}
-                onRemove={removeBlog}
-              />
+              <>
+                {!blog ? (
+                  <PageNotFound />
+                ) : (
+                  <Blog
+                    blog={blog}
+                    user={user}
+                    onLike={likeBlog}
+                    onRemove={removeBlog}
+                  />
+                )}
+              </>
             }
           />
           <Route
@@ -150,6 +157,7 @@ const App = () => {
             path='/login'
             element={<LoginForm handleLogin={handleLogin} />}
           />
+          <Route path='*' element={<PageNotFound />} />
         </Routes>
       </ErrorBoundary>
     </Container>

@@ -2,8 +2,6 @@ import { Link } from 'react-router-dom';
 import { Button } from '@mui/material';
 
 const Blog = ({ blog, user, onLike, onRemove }) => {
-  if (!blog) return null;
-
   return (
     <div
       style={{
