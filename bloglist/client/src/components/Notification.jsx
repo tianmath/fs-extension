@@ -1,9 +1,11 @@
 import { Alert } from '@mui/material';
 
-const Notification = ({ notification }) => {
-  if (notification === null) {
-    return null;
-  }
+import { useNotificationMessage } from '../store/notificationStore';
+
+const Notification = () => {
+  const notification = useNotificationMessage();
+
+  if (!notification) return null;
 
   return (
     <Alert

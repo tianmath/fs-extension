@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useMatch } from 'react-router-dom';
 import { Container } from '@mui/material';
 
+import { useNotificationActions } from './store/notificationStore';
 import PageNotFound from './components/PageNotFound';
 import ErrorBoundary from './components/ErrorBoundary';
 import loginService from './services/login';
@@ -18,7 +19,7 @@ const descendingBlogsSort = (blog1, blog2) => blog2.likes - blog1.likes;
 const App = () => {
   const [blogs, setBlogs] = useState([]);
   const [user, setUser] = useState(null);
-  const [notification, setNotification] = useState(null);
+  const { displayNotification } = useNotificationActions();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -42,16 +43,6 @@ const App = () => {
       }
     })();
   }, []);
-
-  const displayNotification = (type, message, duration) => {
-    setNotification({
-      type: type,
-      text: message,
-    });
-    setTimeout(() => {
-      setNotification(null);
-    }, duration);
-  };
 
   const handleLogin = async (username, password) => {
     try {
@@ -128,7 +119,7 @@ const App = () => {
       <Menu user={user} handleLogout={handleLogout} />
 
       <ErrorBoundary>
-        <Notification notification={notification} />
+        <Notification />
 
         <Routes>
           <Route path='/' element={<Bloglist blogs={blogs} />} />
