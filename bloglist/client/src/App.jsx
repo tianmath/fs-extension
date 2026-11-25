@@ -1,72 +1,35 @@
-import { useState, useEffect } from 'react';
-import { Routes, Route, useNavigate, useMatch } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useMatch } from 'react-router-dom';
 import { Container } from '@mui/material';
 
 import { useBlogs, useBlogsActions } from './store/blogsStore';
-import { useNotificationActions } from './store/notificationStore';
 import PageNotFound from './components/PageNotFound';
 import ErrorBoundary from './components/ErrorBoundary';
-import loginService from './services/login';
-import blogService from './services/blogs';
 import LoginForm from './components/LoginForm';
 import Bloglist from './components/Bloglist';
 import Blog from './components/Blog';
 import BlogForm from './components/BlogForm';
 import Menu from './components/Menu';
 import Notification from './components/Notification';
+import { useUser, useUserActions } from './store/userStore';
 
 const App = () => {
   const blogs = useBlogs();
-  const [user, setUser] = useState(null);
-  const { displayNotification } = useNotificationActions();
-  const { initialize } = useBlogsActions();
-  const navigate = useNavigate();
+  const user = useUser();
+  const { initialize: initializeUser } = useUserActions();
+  const { initialize: initializeBlog } = useBlogsActions();
 
   useEffect(() => {
-    initialize();
-  }, [initialize]);
-
-  useEffect(() => {
-    (() => {
-      const loggedUserJSON = window.localStorage.getItem(
-        'loggedBloglistAppUser',
-      );
-      if (loggedUserJSON) {
-        const user = JSON.parse(loggedUserJSON);
-        setUser(user);
-        blogService.setToken(user.token);
-      }
-    })();
-  }, []);
-
-  const handleLogin = async (username, password) => {
-    try {
-      const user = await loginService.login({ username, password });
-      window.localStorage.setItem(
-        'loggedBloglistAppUser',
-        JSON.stringify(user),
-      );
-      blogService.setToken(user.token);
-      setUser(user);
-      navigate('/');
-    } catch {
-      displayNotification('error', 'wrong username or password', 3000);
-    }
-  };
-
-  const handleLogout = () => {
-    window.localStorage.removeItem('loggedBloglistAppUser');
-    blogService.setToken(null);
-    setUser(null);
-    navigate('/');
-  };
+    initializeBlog();
+    initializeUser();
+  }, [initializeBlog, initializeUser]);
 
   const match = useMatch('/blogs/:id');
   const blog = match ? blogs.find((blog) => blog.id === match.params.id) : null;
 
   return (
     <Container>
-      <Menu user={user} handleLogout={handleLogout} />
+      <Menu user={user} />
 
       <ErrorBoundary>
         <Notification />
@@ -75,10 +38,7 @@ const App = () => {
           <Route path='/' element={<Bloglist blogs={blogs} />} />
           <Route path='/blogs/:id' element={<Blog blog={blog} user={user} />} />
           <Route path='/create' element={user && <BlogForm />} />
-          <Route
-            path='/login'
-            element={<LoginForm handleLogin={handleLogin} />}
-          />
+          <Route path='/login' element={<LoginForm />} />
           <Route path='*' element={<PageNotFound />} />
         </Routes>
       </ErrorBoundary>

@@ -1,7 +1,16 @@
 import { AppBar, Button, Stack, Toolbar, Typography } from '@mui/material';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useUserActions } from '../store/userStore';
 
-const Menu = ({ user, handleLogout }) => {
+const Menu = ({ user }) => {
+  const { logout } = useUserActions();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
   const style = { '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } };
 
   return (

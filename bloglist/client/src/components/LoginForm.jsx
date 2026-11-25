@@ -1,13 +1,22 @@
 import { useState } from 'react';
 import { Button, TextField } from '@mui/material';
+import { useUserActions } from '../store/userStore';
+import { useNavigate } from 'react-router-dom';
 
-const LoginForm = ({ handleLogin }) => {
+const LoginForm = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const { login } = useUserActions();
+  const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    handleLogin(username, password);
+    try {
+      await login(username, password);
+      navigate('/');
+    } catch (err) {
+      console.log(err.message);
+    }
   };
 
   return (
