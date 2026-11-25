@@ -1,12 +1,16 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button, TextField } from '@mui/material';
+import { useBlogsActions } from '../store/blogsStore';
 
-const BlogForm = ({ addBlog }) => {
+const BlogForm = () => {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
   const [url, setUrl] = useState('');
+  const navigate = useNavigate();
+  const { addBlog } = useBlogsActions();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newBlog = {
@@ -15,7 +19,12 @@ const BlogForm = ({ addBlog }) => {
       url,
     };
 
-    addBlog(newBlog);
+    try {
+      await addBlog(newBlog);
+      navigate('/');
+    } catch (err) {
+      console.log(err.message);
+    }
   };
 
   return (

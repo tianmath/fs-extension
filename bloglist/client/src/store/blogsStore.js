@@ -1,0 +1,43 @@
+import { create } from 'zustand';
+
+import blogService from '../services/blogs';
+import useNotificationStore from './notificationStore';
+
+const descendingBlogsSort = (blog1, blog2) => blog2.likes - blog1.likes;
+
+const useBlogsStore = create((set) => ({
+  blogs: [],
+  actions: {
+    initialize: async () => {
+      const fetcheblogs = await blogService.getAll();
+      set(() => ({ blogs: fetcheblogs.toSorted(descendingBlogsSort) }));
+    },
+    addBlog: async (blog) => {
+      try {
+        const returnedBlog = await blogService.create(blog);
+        set((state) => ({ blogs: state.blogs.concat(returnedBlog) }));
+        useNotificationStore
+          .getState()
+          .actions.displayNotification(
+            'success',
+            `a new blog "${returnedBlog.title}" by ${returnedBlog.author} added`,
+            3000,
+          );
+      } catch (err) {
+        useNotificationStore
+          .getState()
+          .actions.displayNotification(
+            'error',
+            'title or url are missing, or your session expired',
+            5000,
+          );
+        throw err;
+      }
+    },
+  },
+}));
+
+export const useBlogs = () => useBlogsStore((state) => state.blogs);
+export const useBlogsActions = () => useBlogsStore((state) => state.actions);
+
+export default useBlogsStore;

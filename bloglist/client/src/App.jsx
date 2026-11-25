@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Routes, Route, useNavigate, useMatch } from 'react-router-dom';
 import { Container } from '@mui/material';
 
+import { useBlogs, useBlogsActions } from './store/blogsStore';
 import { useNotificationActions } from './store/notificationStore';
 import PageNotFound from './components/PageNotFound';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -14,22 +15,18 @@ import BlogForm from './components/BlogForm';
 import Menu from './components/Menu';
 import Notification from './components/Notification';
 
-const descendingBlogsSort = (blog1, blog2) => blog2.likes - blog1.likes;
+// const descendingBlogsSort = (blog1, blog2) => blog2.likes - blog1.likes;
 
 const App = () => {
-  const [blogs, setBlogs] = useState([]);
+  const blogs = useBlogs();
   const [user, setUser] = useState(null);
   const { displayNotification } = useNotificationActions();
+  const { initialize } = useBlogsActions();
   const navigate = useNavigate();
 
   useEffect(() => {
-    const fetchallBlogsAndSort = async () => {
-      const fetcheblogs = await blogService.getAll();
-      setBlogs(fetcheblogs.toSorted(descendingBlogsSort));
-      return;
-    };
-    fetchallBlogsAndSort();
-  }, []);
+    initialize();
+  }, [initialize]);
 
   useEffect(() => {
     (() => {
@@ -66,39 +63,22 @@ const App = () => {
     navigate('/');
   };
 
-  const addBlog = async (blog) => {
-    try {
-      const returnedBlog = await blogService.create(blog);
-      displayNotification(
-        'success',
-        `a new blog "${returnedBlog.title}" by ${returnedBlog.author} added`,
-        3000,
-      );
-      setBlogs(blogs.concat(returnedBlog));
-      navigate('/');
-    } catch (err) {
-      displayNotification(
-        'error',
-        'title or url are missing, or your session expired',
-        5000,
-      );
-      throw err;
-    }
-  };
-
   const likeBlog = async (blog) => {
     await blogService.update(blog.id, {
       likes: blog.likes + 1,
     });
 
+    /*
     setBlogs((blogs) =>
       blogs
         .map((b) => (b.id !== blog.id ? b : { ...blog, likes: blog.likes + 1 }))
         .toSorted(descendingBlogsSort),
     );
+    */
   };
 
   const removeBlog = async (blog) => {
+    /*
     if (window.confirm(`Remove ${blog.title} by ${blog.author}?`)) {
       try {
         await blogService.remove(blog.id);
@@ -109,6 +89,7 @@ const App = () => {
         displayNotification('error', error.response.data.error, 3000);
       }
     }
+    */
   };
 
   const match = useMatch('/blogs/:id');
@@ -140,10 +121,7 @@ const App = () => {
               </>
             }
           />
-          <Route
-            path='/create'
-            element={user && <BlogForm addBlog={addBlog} />}
-          />
+          <Route path='/create' element={user && <BlogForm />} />
           <Route
             path='/login'
             element={<LoginForm handleLogin={handleLogin} />}
