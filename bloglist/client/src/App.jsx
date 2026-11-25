@@ -73,12 +73,7 @@ const App = () => {
 
         <Routes>
           <Route path='/' element={<Bloglist blogs={blogs} />} />
-          <Route
-            path='/blogs/:id'
-            element={
-              <>{!blog ? <PageNotFound /> : <Blog blog={blog} user={user} />}</>
-            }
-          />
+          <Route path='/blogs/:id' element={<Blog blog={blog} user={user} />} />
           <Route path='/create' element={user && <BlogForm />} />
           <Route
             path='/login'

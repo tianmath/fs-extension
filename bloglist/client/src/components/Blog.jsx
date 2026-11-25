@@ -1,6 +1,7 @@
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { useBlogsActions } from '../store/blogsStore';
+import PageNotFound from './PageNotFound';
 
 const Blog = ({ blog, user }) => {
   const { likeBlog, removeBlog } = useBlogsActions();
@@ -14,6 +15,8 @@ const Blog = ({ blog, user }) => {
       console.log(err.message);
     }
   };
+
+  if (!blog) return <PageNotFound />;
 
   return (
     <div
