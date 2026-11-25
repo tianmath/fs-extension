@@ -1,9 +1,19 @@
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { useBlogsActions } from '../store/blogsStore';
 
-const Blog = ({ blog, user, onRemove }) => {
-  const { likeBlog } = useBlogsActions();
+const Blog = ({ blog, user }) => {
+  const { likeBlog, removeBlog } = useBlogsActions();
+  const navigate = useNavigate();
+
+  const handleRemove = async (blog) => {
+    try {
+      await removeBlog(blog);
+      navigate('/');
+    } catch (err) {
+      console.log(err.message);
+    }
+  };
 
   return (
     <div
@@ -44,7 +54,7 @@ const Blog = ({ blog, user, onRemove }) => {
           <Button
             variant='outlined'
             color='error'
-            onClick={async () => await onRemove(blog)}
+            onClick={async () => await handleRemove(blog)}
           >
             remove
           </Button>

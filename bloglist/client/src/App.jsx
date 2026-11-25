@@ -15,8 +15,6 @@ import BlogForm from './components/BlogForm';
 import Menu from './components/Menu';
 import Notification from './components/Notification';
 
-// const descendingBlogsSort = (blog1, blog2) => blog2.likes - blog1.likes;
-
 const App = () => {
   const blogs = useBlogs();
   const [user, setUser] = useState(null);
@@ -63,21 +61,6 @@ const App = () => {
     navigate('/');
   };
 
-  const removeBlog = async (blog) => {
-    /*
-    if (window.confirm(`Remove ${blog.title} by ${blog.author}?`)) {
-      try {
-        await blogService.remove(blog.id);
-        setBlogs(blogs.filter((b) => b.id !== blog.id));
-        displayNotification('success', 'blog successfully remove', 3000);
-        navigate('/');
-      } catch (error) {
-        displayNotification('error', error.response.data.error, 3000);
-      }
-    }
-    */
-  };
-
   const match = useMatch('/blogs/:id');
   const blog = match ? blogs.find((blog) => blog.id === match.params.id) : null;
 
@@ -93,13 +76,7 @@ const App = () => {
           <Route
             path='/blogs/:id'
             element={
-              <>
-                {!blog ? (
-                  <PageNotFound />
-                ) : (
-                  <Blog blog={blog} user={user} onRemove={removeBlog} />
-                )}
-              </>
+              <>{!blog ? <PageNotFound /> : <Blog blog={blog} user={user} />}</>
             }
           />
           <Route path='/create' element={user && <BlogForm />} />

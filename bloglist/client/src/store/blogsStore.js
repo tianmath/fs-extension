@@ -47,6 +47,32 @@ const useBlogsStore = create((set) => ({
           .toSorted(descendingBlogsSort),
       }));
     },
+    removeBlog: async (blog) => {
+      if (window.confirm(`Remove ${blog.title} by ${blog.author}?`)) {
+        try {
+          await blogService.remove(blog.id);
+          set((state) => ({
+            blogs: state.blogs.filter((b) => b.id !== blog.id),
+          }));
+          useNotificationStore
+            .getState()
+            .actions.displayNotification(
+              'success',
+              'blog successfully removed',
+              3000,
+            );
+        } catch (err) {
+          useNotificationStore
+            .getState()
+            .actions.displayNotification(
+              'error',
+              err.response.data.error,
+              3000,
+            );
+          throw err;
+        }
+      }
+    },
   },
 }));
 
