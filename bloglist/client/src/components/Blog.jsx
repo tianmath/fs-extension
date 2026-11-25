@@ -1,7 +1,10 @@
 import { Link } from 'react-router-dom';
 import { Button } from '@mui/material';
+import { useBlogsActions } from '../store/blogsStore';
 
-const Blog = ({ blog, user, onLike, onRemove }) => {
+const Blog = ({ blog, user, onRemove }) => {
+  const { likeBlog } = useBlogsActions();
+
   return (
     <div
       style={{
@@ -33,7 +36,7 @@ const Blog = ({ blog, user, onLike, onRemove }) => {
       >
         <span>{blog.likes} likes</span>
         {user && (
-          <Button variant='outlined' onClick={() => onLike(blog)}>
+          <Button variant='outlined' onClick={() => likeBlog(blog)}>
             like
           </Button>
         )}

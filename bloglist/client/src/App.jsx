@@ -63,20 +63,6 @@ const App = () => {
     navigate('/');
   };
 
-  const likeBlog = async (blog) => {
-    await blogService.update(blog.id, {
-      likes: blog.likes + 1,
-    });
-
-    /*
-    setBlogs((blogs) =>
-      blogs
-        .map((b) => (b.id !== blog.id ? b : { ...blog, likes: blog.likes + 1 }))
-        .toSorted(descendingBlogsSort),
-    );
-    */
-  };
-
   const removeBlog = async (blog) => {
     /*
     if (window.confirm(`Remove ${blog.title} by ${blog.author}?`)) {
@@ -111,12 +97,7 @@ const App = () => {
                 {!blog ? (
                   <PageNotFound />
                 ) : (
-                  <Blog
-                    blog={blog}
-                    user={user}
-                    onLike={likeBlog}
-                    onRemove={removeBlog}
-                  />
+                  <Blog blog={blog} user={user} onRemove={removeBlog} />
                 )}
               </>
             }

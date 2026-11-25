@@ -34,6 +34,19 @@ const useBlogsStore = create((set) => ({
         throw err;
       }
     },
+    likeBlog: async (blog) => {
+      await blogService.update(blog.id, {
+        likes: blog.likes + 1,
+      });
+
+      set((state) => ({
+        blogs: state.blogs
+          .map((b) =>
+            b.id !== blog.id ? b : { ...blog, likes: blog.likes + 1 },
+          )
+          .toSorted(descendingBlogsSort),
+      }));
+    },
   },
 }));
 
