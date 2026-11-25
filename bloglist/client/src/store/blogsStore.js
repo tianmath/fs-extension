@@ -61,6 +61,7 @@ const useBlogsStore = create((set) => ({
               'blog successfully removed',
               3000,
             );
+          return true;
         } catch (err) {
           useNotificationStore
             .getState()
@@ -72,6 +73,7 @@ const useBlogsStore = create((set) => ({
           throw err;
         }
       }
+      return false;
     },
   },
 }));

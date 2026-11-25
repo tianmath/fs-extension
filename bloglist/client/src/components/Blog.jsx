@@ -9,8 +9,8 @@ const Blog = ({ blog, user }) => {
 
   const handleRemove = async (blog) => {
     try {
-      await removeBlog(blog);
-      navigate('/');
+      const deleted = await removeBlog(blog);
+      if (deleted) navigate('/');
     } catch (err) {
       console.log(err.message);
     }
