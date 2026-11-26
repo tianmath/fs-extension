@@ -9,6 +9,12 @@ const blogSchema = mongoose.Schema({
   },
   url: String,
   likes: Number,
+  comments: [
+    {
+      type: String,
+      minlength: [2, 'comment must be at least 2 characters long'],
+    },
+  ],
 });
 
 blogSchema.set('toJSON', {

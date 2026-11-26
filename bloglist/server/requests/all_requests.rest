@@ -51,3 +51,11 @@ Content-Type: application/json
 ###
 DELETE http://localhost:3003/api/blogs/6aa7cf783b94dde29da9a5a8
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6ImNoZXdhcmEiLCJpZCI6IjZhYTJiYjhiMmQxZGViOGViODk2NTZhNSIsImlhdCI6MTc4OTM3OTU1OCwiZXhwIjoxNzg5MzgzMTU4fQ.CM3idn-M-_trhqN1xeG-VdEBKaDeTFfXK49q5cASEs4
+
+###
+POST http://localhost:3003/api/blogs/6b07276cb4580627e89c4e20/comments
+Content-type: application/json
+
+{
+  "comment": "seems to be a good read!"
+}

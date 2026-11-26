@@ -36,6 +36,23 @@ blogsRouter.post('/', middleware.userExtractor, async (request, response) => {
   response.status(201).json(blogToSend);
 });
 
+blogsRouter.post('/:id/comments', async (request, response) => {
+  const comment = request.body.comment;
+
+  if (!comment)
+    return response
+      .status(400)
+      .json({ error: 'you did not write any comment' });
+
+  const blog = await Blog.findById(request.params.id);
+  blog.comments = blog.comments.concat(comment);
+  await blog.save();
+
+  const blogToSend = await blog.populate('user', { username: 1, name: 1 });
+
+  response.status(200).json(blogToSend);
+});
+
 blogsRouter.delete(
   '/:id',
   middleware.userExtractor,
