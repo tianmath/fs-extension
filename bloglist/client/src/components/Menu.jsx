@@ -2,7 +2,7 @@ import { AppBar, Button, Stack, Toolbar, Typography } from '@mui/material';
 import { Link, useNavigate } from 'react-router-dom';
 import { useUserActions } from '../store/userStore';
 
-const Menu = ({ user }) => {
+const Menu = ({ loggedUser }) => {
   const { logout } = useUserActions();
   const navigate = useNavigate();
 
@@ -36,7 +36,7 @@ const Menu = ({ user }) => {
               users
             </Button>
 
-            {!user ? (
+            {!loggedUser ? (
               <Button
                 color='inherit'
                 variant='outlined'

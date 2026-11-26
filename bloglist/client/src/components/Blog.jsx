@@ -3,7 +3,7 @@ import { Button } from '@mui/material';
 import { useBlogsActions } from '../store/blogsStore';
 import PageNotFound from './PageNotFound';
 
-const Blog = ({ blog, user }) => {
+const Blog = ({ blog, loggedUser }) => {
   const { likeBlog, removeBlog } = useBlogsActions();
   const navigate = useNavigate();
 
@@ -49,12 +49,12 @@ const Blog = ({ blog, user }) => {
         }}
       >
         <span>{blog.likes} likes</span>
-        {user && (
+        {loggedUser && (
           <Button variant='outlined' onClick={() => likeBlog(blog)}>
             like
           </Button>
         )}
-        {user && blog.user.username === user.username && (
+        {loggedUser && blog.user.username === loggedUser.username && (
           <Button
             variant='outlined'
             color='error'

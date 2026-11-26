@@ -5,7 +5,7 @@ import userService from '../services/users';
 import useNotificationStore from './notificationStore';
 
 const useUserStore = create((set) => ({
-  user: null,
+  loggedUser: null,
   users: [],
   actions: {
     initialize: async () => {
@@ -13,9 +13,9 @@ const useUserStore = create((set) => ({
         'loggedBloglistAppUser',
       );
       if (loggedUserJSON) {
-        const user = JSON.parse(loggedUserJSON);
-        set(() => ({ user }));
-        blogService.setToken(user.token);
+        const loggedUser = JSON.parse(loggedUserJSON);
+        set(() => ({ loggedUser }));
+        blogService.setToken(loggedUser.token);
       }
 
       const users = await userService.getAll();
@@ -23,13 +23,13 @@ const useUserStore = create((set) => ({
     },
     login: async (username, password) => {
       try {
-        const user = await loginService.login({ username, password });
+        const loggedUser = await loginService.login({ username, password });
         window.localStorage.setItem(
           'loggedBloglistAppUser',
-          JSON.stringify(user),
+          JSON.stringify(loggedUser),
         );
-        blogService.setToken(user.token);
-        set(() => ({ user }));
+        blogService.setToken(loggedUser.token);
+        set(() => ({ loggedUser }));
       } catch (err) {
         useNotificationStore
           .getState()
@@ -44,12 +44,12 @@ const useUserStore = create((set) => ({
     logout: () => {
       window.localStorage.removeItem('loggedBloglistAppUser');
       blogService.setToken(null);
-      set(() => ({ user: null }));
+      set(() => ({ loggedUser: null }));
     },
   },
 }));
 
-export const useUser = () => useUserStore((state) => state.user);
+export const useLoggedUser = () => useUserStore((state) => state.loggedUser);
 export const useUsers = () => useUserStore((state) => state.users);
 export const useUserActions = () => useUserStore((state) => state.actions);
 

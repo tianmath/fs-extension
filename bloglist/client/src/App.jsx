@@ -16,7 +16,7 @@ import Blog from './components/Blog';
 import BlogForm from './components/BlogForm';
 import Menu from './components/Menu';
 import Notification from './components/Notification';
-import { useUser, useUserActions, useUsers } from './store/userStore';
+import { useLoggedUser, useUserActions, useUsers } from './store/userStore';
 import UserList from './components/UserList';
 import User from './components/User';
 
@@ -28,29 +28,31 @@ const theme = createTheme({
 
 const App = () => {
   const blogs = useBlogs();
-  const user = useUser();
+  const loggedUser = useLoggedUser();
   const users = useUsers();
-  const { initialize: initializeUserAndUsers } = useUserActions();
+  const { initialize: initializeLoggedUserAndUsers } = useUserActions();
   const { initialize: initializeBlog } = useBlogsActions();
 
   useEffect(() => {
     initializeBlog();
-    initializeUserAndUsers();
-  }, [initializeBlog, initializeUserAndUsers]);
+    initializeLoggedUserAndUsers();
+  }, [initializeBlog, initializeLoggedUserAndUsers]);
 
-  const match = useMatch('/blogs/:id');
-  const blog = match ? blogs.find((blog) => blog.id === match.params.id) : null;
+  const blogMatch = useMatch('/blogs/:id');
+  const blog = blogMatch
+    ? blogs.find((blog) => blog.id === blogMatch.params.id)
+    : null;
 
-  const visitedUserMatch = useMatch('/users/:id');
-  const visitedUser = visitedUserMatch
-    ? users.find((user) => user.id === visitedUserMatch.params.id)
+  const userMatch = useMatch('/users/:id');
+  const user = userMatch
+    ? users.find((user) => user.id === userMatch.params.id)
     : null;
 
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Container>
-        <Menu user={user} />
+        <Menu loggedUser={loggedUser} />
 
         <ErrorBoundary>
           <Notification />
@@ -59,11 +61,11 @@ const App = () => {
             <Route path='/' element={<Bloglist blogs={blogs} />} />
             <Route
               path='/blogs/:id'
-              element={<Blog blog={blog} user={user} />}
+              element={<Blog blog={blog} loggedUser={loggedUser} />}
             />
-            <Route path='/create' element={user && <BlogForm />} />
+            <Route path='/create' element={loggedUser && <BlogForm />} />
             <Route path='/users' element={<UserList users={users} />} />
-            <Route path='/users/:id' element={<User user={visitedUser} />} />
+            <Route path='/users/:id' element={<User user={user} />} />
             <Route path='/login' element={<LoginForm />} />
             <Route path='*' element={<PageNotFound />} />
           </Routes>
