@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { useBlogsActions } from '../store/blogsStore';
 import PageNotFound from './PageNotFound';
+import CommentForm from './CommentForm';
 
 const Blog = ({ blog, loggedUser }) => {
   const { likeBlog, removeBlog } = useBlogsActions();
@@ -66,7 +67,10 @@ const Blog = ({ blog, loggedUser }) => {
       </div>
 
       <h3>comments</h3>
-      <ul style={{ marginTop: '-0.5rem' }}>
+
+      <CommentForm style={{ marginTop: '-0.5rem' }} />
+
+      <ul>
         {blog.comments.map((comment, index) => (
           <li key={index}>{comment}</li>
         ))}
