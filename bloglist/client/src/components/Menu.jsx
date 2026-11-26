@@ -32,6 +32,10 @@ const Menu = ({ user }) => {
               blogs
             </Button>
 
+            <Button color='inherit' component={Link} to='/users' sx={style}>
+              users
+            </Button>
+
             {!user ? (
               <Button
                 color='inherit'

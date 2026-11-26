@@ -12,17 +12,18 @@ import BlogForm from './components/BlogForm';
 import Menu from './components/Menu';
 import Notification from './components/Notification';
 import { useUser, useUserActions } from './store/userStore';
+import UserList from './components/UserList';
 
 const App = () => {
   const blogs = useBlogs();
   const user = useUser();
-  const { initialize: initializeUser } = useUserActions();
+  const { initialize: initializeUserAndUsers } = useUserActions();
   const { initialize: initializeBlog } = useBlogsActions();
 
   useEffect(() => {
     initializeBlog();
-    initializeUser();
-  }, [initializeBlog, initializeUser]);
+    initializeUserAndUsers();
+  }, [initializeBlog, initializeUserAndUsers]);
 
   const match = useMatch('/blogs/:id');
   const blog = match ? blogs.find((blog) => blog.id === match.params.id) : null;
@@ -38,6 +39,7 @@ const App = () => {
           <Route path='/' element={<Bloglist blogs={blogs} />} />
           <Route path='/blogs/:id' element={<Blog blog={blog} user={user} />} />
           <Route path='/create' element={user && <BlogForm />} />
+          <Route path='/users' element={<UserList />} />
           <Route path='/login' element={<LoginForm />} />
           <Route path='*' element={<PageNotFound />} />
         </Routes>

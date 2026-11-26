@@ -1,12 +1,14 @@
 import { create } from 'zustand';
 import loginService from '../services/login';
 import blogService from '../services/blogs';
+import userService from '../services/users';
 import useNotificationStore from './notificationStore';
 
 const useUserStore = create((set) => ({
   user: null,
+  users: [],
   actions: {
-    initialize: () => {
+    initialize: async () => {
       const loggedUserJSON = window.localStorage.getItem(
         'loggedBloglistAppUser',
       );
@@ -15,6 +17,9 @@ const useUserStore = create((set) => ({
         set(() => ({ user }));
         blogService.setToken(user.token);
       }
+
+      const users = await userService.getAll();
+      set(() => ({ users }));
     },
     login: async (username, password) => {
       try {
@@ -45,6 +50,7 @@ const useUserStore = create((set) => ({
 }));
 
 export const useUser = () => useUserStore((state) => state.user);
+export const useUsers = () => useUserStore((state) => state.users);
 export const useUserActions = () => useUserStore((state) => state.actions);
 
 export default useUserStore;
