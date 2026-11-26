@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import {
   Table,
   TableBody,
@@ -7,11 +8,8 @@ import {
   TableRow,
   Paper,
 } from '@mui/material';
-import { useUsers } from '../store/userStore';
 
-const UserList = () => {
-  const users = useUsers();
-
+const UserList = ({ users }) => {
   if (users.length === 0) return null;
 
   return (
@@ -30,7 +28,9 @@ const UserList = () => {
           <TableBody>
             {users.map((user) => (
               <TableRow key={user.id}>
-                <TableCell>{user.name}</TableCell>
+                <TableCell>
+                  <Link to={`/users/${user.id}`}>{user.name}</Link>
+                </TableCell>
                 <TableCell>{user.username}</TableCell>
                 <TableCell>{user.blogs.length}</TableCell>
               </TableRow>
