@@ -1,6 +1,11 @@
 import { useEffect } from 'react';
 import { Routes, Route, useMatch } from 'react-router-dom';
-import { Container } from '@mui/material';
+import {
+  Container,
+  createTheme,
+  CssBaseline,
+  ThemeProvider,
+} from '@mui/material';
 
 import { useBlogs, useBlogsActions } from './store/blogsStore';
 import PageNotFound from './components/PageNotFound';
@@ -13,6 +18,12 @@ import Menu from './components/Menu';
 import Notification from './components/Notification';
 import { useUser, useUserActions } from './store/userStore';
 import UserList from './components/UserList';
+
+const theme = createTheme({
+  typography: {
+    fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+  },
+});
 
 const App = () => {
   const blogs = useBlogs();
@@ -29,22 +40,28 @@ const App = () => {
   const blog = match ? blogs.find((blog) => blog.id === match.params.id) : null;
 
   return (
-    <Container>
-      <Menu user={user} />
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Container>
+        <Menu user={user} />
 
-      <ErrorBoundary>
-        <Notification />
+        <ErrorBoundary>
+          <Notification />
 
-        <Routes>
-          <Route path='/' element={<Bloglist blogs={blogs} />} />
-          <Route path='/blogs/:id' element={<Blog blog={blog} user={user} />} />
-          <Route path='/create' element={user && <BlogForm />} />
-          <Route path='/users' element={<UserList />} />
-          <Route path='/login' element={<LoginForm />} />
-          <Route path='*' element={<PageNotFound />} />
-        </Routes>
-      </ErrorBoundary>
-    </Container>
+          <Routes>
+            <Route path='/' element={<Bloglist blogs={blogs} />} />
+            <Route
+              path='/blogs/:id'
+              element={<Blog blog={blog} user={user} />}
+            />
+            <Route path='/create' element={user && <BlogForm />} />
+            <Route path='/users' element={<UserList />} />
+            <Route path='/login' element={<LoginForm />} />
+            <Route path='*' element={<PageNotFound />} />
+          </Routes>
+        </ErrorBoundary>
+      </Container>
+    </ThemeProvider>
   );
 };
 
