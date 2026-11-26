@@ -37,7 +37,15 @@ const remove = async (id) => {
 };
 
 const postComment = async (id, comment) => {
-  const res = await axios.post(`${baseUrl}/${id}/comments`, { comment });
+  const config = {
+    headers: { Authorization: token },
+  };
+
+  const res = await axios.post(
+    `${baseUrl}/${id}/comments`,
+    { comment },
+    config,
+  );
   return res.data;
 };
 

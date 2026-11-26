@@ -66,9 +66,9 @@ const Blog = ({ blog, loggedUser }) => {
         )}
       </div>
 
-      <h3>comments</h3>
+      <h3 style={{ marginBottom: '-0.5rem' }}>comments</h3>
 
-      <CommentForm style={{ marginTop: '-0.5rem' }} />
+      {loggedUser && <CommentForm />}
 
       <ul>
         {blog.comments.map((comment, index) => (
