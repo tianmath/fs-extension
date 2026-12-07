@@ -1,10 +1,13 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Button } from '@mui/material';
-import { useBlogsActions } from '../store/blogsStore';
+import { useBlogs, useBlogsActions } from '../store/blogsStore';
 import PageNotFound from './PageNotFound';
 import CommentForm from './CommentForm';
 
-const Blog = ({ blog, loggedUser }) => {
+const Blog = ({ loggedUser }) => {
+  const blogs = useBlogs();
+  const id = useParams().id;
+  const blog = blogs.find((blog) => blog.id === id);
   const { likeBlog, removeBlog } = useBlogsActions();
   const navigate = useNavigate();
 
@@ -16,6 +19,8 @@ const Blog = ({ blog, loggedUser }) => {
       console.log(err.message);
     }
   };
+
+  if (blogs.length === 0) return <div>loading...</div>;
 
   if (!blog) return <PageNotFound />;
 

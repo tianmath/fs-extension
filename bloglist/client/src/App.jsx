@@ -38,11 +38,6 @@ const App = () => {
     initializeLoggedUserAndUsers();
   }, [initializeBlog, initializeLoggedUserAndUsers]);
 
-  const blogMatch = useMatch('/blogs/:id');
-  const blog = blogMatch
-    ? blogs.find((blog) => blog.id === blogMatch.params.id)
-    : null;
-
   const userMatch = useMatch('/users/:id');
   const user = userMatch
     ? users.find((user) => user.id === userMatch.params.id)
@@ -61,7 +56,7 @@ const App = () => {
             <Route path='/' element={<Bloglist blogs={blogs} />} />
             <Route
               path='/blogs/:id'
-              element={<Blog blog={blog} loggedUser={loggedUser} />}
+              element={<Blog loggedUser={loggedUser} />}
             />
             <Route path='/create' element={loggedUser && <BlogForm />} />
             <Route path='/users' element={<UserList users={users} />} />
