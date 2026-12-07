@@ -7,7 +7,7 @@ import {
   ThemeProvider,
 } from '@mui/material';
 
-import { useBlogs, useBlogsActions } from './store/blogsStore';
+import { useBlogsActions } from './store/blogsStore';
 import PageNotFound from './components/PageNotFound';
 import ErrorBoundary from './components/ErrorBoundary';
 import LoginForm from './components/LoginForm';
@@ -27,7 +27,6 @@ const theme = createTheme({
 });
 
 const App = () => {
-  const blogs = useBlogs();
   const loggedUser = useLoggedUser();
   const users = useUsers();
   const { initialize: initializeLoggedUserAndUsers } = useUserActions();
@@ -53,7 +52,7 @@ const App = () => {
           <Notification />
 
           <Routes>
-            <Route path='/' element={<Bloglist blogs={blogs} />} />
+            <Route path='/' element={<Bloglist />} />
             <Route
               path='/blogs/:id'
               element={<Blog loggedUser={loggedUser} />}
