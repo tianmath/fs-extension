@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Routes, Route, useMatch } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import {
   Container,
   createTheme,
@@ -16,7 +16,7 @@ import Blog from './components/Blog';
 import BlogForm from './components/BlogForm';
 import Menu from './components/Menu';
 import Notification from './components/Notification';
-import { useLoggedUser, useUserActions, useUsers } from './store/userStore';
+import { useLoggedUser, useUserActions } from './store/userStore';
 import UserList from './components/UserList';
 import User from './components/User';
 
@@ -28,7 +28,6 @@ const theme = createTheme({
 
 const App = () => {
   const loggedUser = useLoggedUser();
-  const users = useUsers();
   const { initialize: initializeLoggedUserAndUsers } = useUserActions();
   const { initialize: initializeBlog } = useBlogsActions();
 
@@ -36,11 +35,6 @@ const App = () => {
     initializeBlog();
     initializeLoggedUserAndUsers();
   }, [initializeBlog, initializeLoggedUserAndUsers]);
-
-  const userMatch = useMatch('/users/:id');
-  const user = userMatch
-    ? users.find((user) => user.id === userMatch.params.id)
-    : null;
 
   return (
     <ThemeProvider theme={theme}>
@@ -58,8 +52,8 @@ const App = () => {
               element={<Blog loggedUser={loggedUser} />}
             />
             <Route path='/create' element={loggedUser && <BlogForm />} />
-            <Route path='/users' element={<UserList users={users} />} />
-            <Route path='/users/:id' element={<User user={user} />} />
+            <Route path='/users' element={<UserList />} />
+            <Route path='/users/:id' element={<User />} />
             <Route path='/login' element={<LoginForm />} />
             <Route path='*' element={<PageNotFound />} />
           </Routes>

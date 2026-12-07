@@ -8,9 +8,11 @@ import {
   TableRow,
   Paper,
 } from '@mui/material';
+import { useUsers } from '../store/userStore';
 
-const UserList = ({ users }) => {
-  if (users.length === 0) return null;
+const UserList = () => {
+  const users = useUsers();
+  if (users.length === 0) return <div>loading...</div>;
 
   return (
     <div>
