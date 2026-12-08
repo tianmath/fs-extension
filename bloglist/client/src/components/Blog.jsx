@@ -1,5 +1,13 @@
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Button } from '@mui/material';
+import {
+  Button,
+  TableContainer,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
+  tableCellClasses,
+} from '@mui/material';
 import { useBlogs, useBlogsActions } from '../store/blogsStore';
 import PageNotFound from './PageNotFound';
 import CommentForm from './CommentForm';
@@ -75,11 +83,24 @@ const Blog = ({ loggedUser }) => {
 
       {loggedUser && <CommentForm />}
 
-      <ul>
-        {blog.comments.map((comment, index) => (
-          <li key={index}>{comment}</li>
-        ))}
-      </ul>
+      <TableContainer>
+        <Table
+          sx={{
+            [`& .${tableCellClasses.root}`]: {
+              borderLeft: 'none',
+              borderRight: 'none',
+            },
+          }}
+        >
+          <TableBody>
+            {blog.comments.map((comment, index) => (
+              <TableRow key={index}>
+                <TableCell>{comment}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
     </div>
   );
 };
